@@ -5,7 +5,7 @@ metadata:
    app: events-web
  name: events-web
 spec:
- replicas: 1
+ replicas: 4
  selector:
    matchLabels:
      app: events-web
@@ -17,7 +17,10 @@ spec:
        ver: v1.0
    spec:
      containers:
-     - image: sxdampa/events-web:v1.0
+     - image: sxdampa/events-website:v2.0
        name: events-web
        ports:
        - containerPort: 8080
+       env:
+       - name: SERVER
+         value: http://events-api-svc:8082
